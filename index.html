@@ -10,11 +10,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="背单词">
-<title>在阅读中背单词 · 144 词语境练习册</title>
+<title>在阅读中背单词 · 225 词语境练习册</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="description" content="把《在阅读中背单词 · 144 词语境练习册》变成可互动的网页：逐篇精读、语境释义、换语境填空、中译英、词卡与错题复习。">
+<meta name="description" content="把《在阅读中背单词 · 225 词语境练习册》变成可互动的网页：逐篇精读、语境释义、换语境填空、中译英、词卡与错题复习。">
 <script>
 /* 尽早确定主题，避免首屏从浅色闪到深色 */
 try {
@@ -511,7 +511,7 @@ h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.015em;font-weight:65
       </div>
       <div>
         <h1>在阅读中背单词</h1>
-        <p class="sub">12 篇主题短文 · 144 个词条 · 72 道换语境填空 · 72 道中译英</p>
+        <p class="sub">19 篇主题短文 · 225 个词条</p>
       </div>
     </div>
     <div class="top-right">
@@ -520,7 +520,7 @@ h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.015em;font-weight:65
           <circle class="bg" cx="18" cy="18" r="15.5"/>
           <circle class="fg" id="ringFg" cx="18" cy="18" r="15.5" stroke-dasharray="97.39" stroke-dashoffset="97.39"/>
         </svg>
-        <div class="ring-txt" id="ringTxt"><b>0 / 144</b>已掌握</div>
+        <div class="ring-txt" id="ringTxt"><b>0 / 225</b>已掌握</div>
       </div>
       <button class="icon-btn" id="themeBtn" title="切换深色 / 浅色模式" aria-label="切换主题"></button>
     </div>
@@ -548,7 +548,7 @@ h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.015em;font-weight:65
     <section id="view-glossary" class="view hidden"><div id="glossaryView"></div></section>
   </main>
 
-  <p class="foot-note">内容取自《在阅读中背单词 · 144 词语境练习册》· 学习进度只保存在本机浏览器</p>
+  <p class="foot-note">内容取自《在阅读中背单词 · 225 词语境练习册》· 可在复习页导出与合并导入进度</p>
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="主导航">
@@ -580,7 +580,7 @@ h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.015em;font-weight:65
 <noscript><p style="text-align:center;padding:40px">这个页面需要启用 JavaScript 才能互动。</p></noscript>
 
 <script>
-/* 在阅读中背单词 · 144 词语境练习册 —— 数据
+/* 在阅读中背单词 · 225 词语境练习册 —— 数据
    来源：PDF「在阅读中背单词 - 144词语境练习册」
    结构：每篇 = 12 个词条 + 6 道换语境填空 + 6 道中译英 + 1 道理解题
    句子中 **词** 表示原文加粗词；填空 {b} 表示挖空位置 */
@@ -995,6 +995,7 @@ window.ARTICLES = [
     ]
   }
 ];
+window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏", "sents": ["In the school **hall**, the actors took their **respective** places.", "The **script** told of a **maiden** whose lost **pearl** seemed to **haunt** her dreams.", "A loose **garment** fell from a hook and threatened to **startle** the **chorus**.", "Mia answered with a **shrug** and a **spontaneous** joke.", "Her **wit** made everyone laugh."], "words": [["hall", "大厅"], ["script", "剧本"], ["haunt", "萦绕"], ["pearl", "珍珠"], ["garment", "衣服"], ["startle", "使惊吓"], ["spontaneous", "自发的"], ["chorus", "合唱团"], ["maiden", "少女"], ["wit", "机智"], ["shrug", "耸肩"], ["respective", "各自的"]], "q": "What happens in this passage?", "a": "In the school hall, the actors took their respective places.", "cloze": [["13-1", "In the school {b}, the actors took their respective places.", "hall", []], ["13-3", "The script told of a maiden whose lost pearl seemed to {b} her dreams.", "haunt", []], ["13-5", "A loose {b} fell from a hook and threatened to startle the chorus.", "garment", []], ["13-7", "Mia answered with a shrug and a {b} joke.", "spontaneous", []], ["13-9", "The script told of a {b} whose lost pearl seemed to haunt her dreams.", "maiden", []], ["13-11", "Mia answered with a {b} and a spontaneous joke.", "shrug", []]], "zh2en": [["13-2", "剧本", "script"], ["13-4", "珍珠", "pearl"], ["13-6", "使惊吓", "startle"], ["13-8", "合唱团", "chorus"], ["13-10", "机智", "wit"], ["13-12", "各自的", "respective"]]}, {"no": 14, "en": "The Market Before the Storm", "zh": "暴雨前的市场", "sents": ["A **lorry** arrived at the market just as bread became **scarce**.", "The local **vendor**, wearing an apron with a blue **stripe**, took some flour to **bake** more bread.", "The stall sold **cereal**, a breakfast **staple**, as well as **shrimp** and **soda**.", "Then **hail** began to fall.", "The vendor pulled the door **shut** before a large piece of ice could **smash** a window."], "words": [["scarce", "短缺的"], ["lorry", "卡车"], ["bake", "烘烤"], ["cereal", "谷物"], ["staple", "主食"], ["hail", "冰雹"], ["smash", "砸碎"], ["shrimp", "虾"], ["soda", "汽水"], ["vendor", "摊贩"], ["stripe", "条纹"], ["shut", "关闭"]], "q": "What happens in this passage?", "a": "A lorry arrived at the market just as bread became scarce.", "cloze": [["14-1", "A lorry arrived at the market just as bread became {b}.", "scarce", []], ["14-3", "The local vendor, wearing an apron with a blue stripe, took some flour to {b} more bread.", "bake", []], ["14-5", "The stall sold cereal, a breakfast {b}, as well as shrimp and soda.", "staple", []], ["14-7", "The vendor pulled the door shut before a large piece of ice could {b} a window.", "smash", []], ["14-9", "The stall sold cereal, a breakfast staple, as well as shrimp and {b}.", "soda", []], ["14-11", "The local vendor, wearing an apron with a blue {b}, took some flour to bake more bread.", "stripe", []]], "zh2en": [["14-2", "卡车", "lorry"], ["14-4", "谷物", "cereal"], ["14-6", "冰雹", "hail"], ["14-8", "虾", "shrimp"], ["14-10", "摊贩", "vendor"], ["14-12", "关闭", "shut"]]}, {"no": 15, "en": "A Walk in the Valley", "zh": "山谷考察", "sents": ["A **zoology** class walked into a **valley** under a thin **veil** of **haze**.", "Their guide explained that **ozone** can be a pollutant near the ground.", "Through her camera **lens**, Jia saw a **slender** lizard on a nearly **vertical** rock.", "A classmate asked whether a **crocodile** was a **mammal**.", "The guide began to **stride** toward the river, where they planned to **sow** seeds for a habitat project."], "words": [["zoology", "动物学"], ["ozone", "臭氧"], ["haze", "薄雾"], ["mammal", "哺乳动物"], ["lens", "镜头"], ["crocodile", "鳄鱼"], ["valley", "山谷"], ["vertical", "垂直的"], ["stride", "大步走"], ["sow", "播种"], ["slender", "细长的"], ["veil", "薄幕"]], "q": "What happens in this passage?", "a": "A zoology class walked into a valley under a thin veil of haze.", "cloze": [["15-1", "A {b} class walked into a valley under a thin veil of haze.", "zoology", []], ["15-3", "A zoology class walked into a valley under a thin veil of {b}.", "haze", []], ["15-5", "Through her camera {b}, Jia saw a slender lizard on a nearly vertical rock.", "lens", []], ["15-7", "A zoology class walked into a {b} under a thin veil of haze.", "valley", []], ["15-9", "The guide began to {b} toward the river, where they planned to sow seeds for a habitat project.", "stride", []], ["15-11", "Through her camera lens, Jia saw a {b} lizard on a nearly vertical rock.", "slender", []]], "zh2en": [["15-2", "臭氧", "ozone"], ["15-4", "哺乳动物", "mammal"], ["15-6", "鳄鱼", "crocodile"], ["15-8", "垂直的", "vertical"], ["15-10", "播种", "sow"], ["15-12", "薄幕", "veil"]]}, {"no": 16, "en": "A Boat in Trouble", "zh": "遇险的小船", "sents": ["The crew tied down its **gear** on the **deck**, **lest** the waves sweep it away.", "A sudden gust made a loose rope **whip** across the boat and **rip** a bag.", "A wave hit with a **splash** and the door swung **inward**.", "The engine gave one final **thrust** before stopping by an old **wreck**.", "The crew climbed a rescue **ladder** and went **ashore**, where a flooded **ditch** blocked the path."], "words": [["deck", "甲板"], ["wreck", "失事船只"], ["ashore", "上岸"], ["splash", "溅起"], ["gear", "装备"], ["ladder", "梯子"], ["rip", "撕破"], ["thrust", "猛冲"], ["whip", "猛烈抽打"], ["lest", "以免"], ["inward", "向内"], ["ditch", "沟渠"]], "q": "What happens in this passage?", "a": "The crew tied down its gear on the deck, lest the waves sweep it away.", "cloze": [["16-1", "The crew tied down its gear on the {b}, lest the waves sweep it away.", "deck", []], ["16-3", "The crew climbed a rescue ladder and went {b}, where a flooded ditch blocked the path.", "ashore", []], ["16-5", "The crew tied down its {b} on the deck, lest the waves sweep it away.", "gear", []], ["16-7", "A sudden gust made a loose rope whip across the boat and {b} a bag.", "rip", []], ["16-9", "A sudden gust made a loose rope {b} across the boat and rip a bag.", "whip", []], ["16-11", "A wave hit with a splash and the door swung {b}.", "inward", []]], "zh2en": [["16-2", "失事船只", "wreck"], ["16-4", "溅起", "splash"], ["16-6", "梯子", "ladder"], ["16-8", "猛冲", "thrust"], ["16-10", "以免", "lest"], ["16-12", "沟渠", "ditch"]]}, {"no": 17, "en": "A Council Debate", "zh": "市政辩论", "sents": ["At a **municipal** meeting, the **mayor** described plans for a **summit** on housing in a nearby **suburb**.", "A **senator** brought a **memorandum** about rent after a large factory **layoff**.", "From a worker’s **standpoint**, a sudden rent increase could be a **scandal**.", "A **landlord** asked what **tangible** help the plan would offer.", "The mayor said keeping families housed was the council’s **supreme** concern."], "words": [["municipal", "市政的"], ["mayor", "市长"], ["suburb", "郊区"], ["memorandum", "备忘录"], ["senator", "参议员"], ["scandal", "丑闻"], ["layoff", "裁员"], ["landlord", "房东"], ["standpoint", "立场"], ["tangible", "实实在在的"], ["supreme", "至高的"], ["summit", "峰会"]], "q": "What happens in this passage?", "a": "At a municipal meeting, the mayor described plans for a summit on housing in a nearby suburb.", "cloze": [["17-1", "At a {b} meeting, the mayor described plans for a summit on housing in a nearby suburb.", "municipal", []], ["17-3", "At a municipal meeting, the mayor described plans for a summit on housing in a nearby {b}.", "suburb", []], ["17-5", "A {b} brought a memorandum about rent after a large factory layoff.", "senator", []], ["17-7", "A senator brought a memorandum about rent after a large factory {b}.", "layoff", []], ["17-9", "From a worker’s {b}, a sudden rent increase could be a scandal.", "standpoint", []], ["17-11", "The mayor said keeping families housed was the council’s {b} concern.", "supreme", []]], "zh2en": [["17-2", "市长", "mayor"], ["17-4", "备忘录", "memorandum"], ["17-6", "丑闻", "scandal"], ["17-8", "房东", "landlord"], ["17-10", "实实在在的", "tangible"], ["17-12", "峰会", "summit"]]}, {"no": 18, "en": "The Museum Handbook", "zh": "博物馆手册", "sents": ["A museum **handbook** described a long **siege**.", "A **gang** had tried to **overthrow** the ruler, but neither side would **surrender** until a **treaty** was signed.", "A student thought the opening **segment** was **tedious** because it **invariably** began with dates.", "She rewrote it around a clear **thesis**, replaced a weak **verb**, and cut an unnecessary **adjective**."], "words": [["siege", "围困"], ["surrender", "投降"], ["overthrow", "推翻"], ["treaty", "条约"], ["gang", "一伙人"], ["handbook", "手册"], ["thesis", "论点"], ["verb", "动词"], ["adjective", "形容词"], ["tedious", "枯燥的"], ["invariably", "总是"], ["segment", "片段"]], "q": "What happens in this passage?", "a": "A museum handbook described a long siege.", "cloze": [["18-1", "A museum handbook described a long {b}.", "siege", []], ["18-3", "A gang had tried to {b} the ruler, but neither side would surrender until a treaty was signed.", "overthrow", []], ["18-5", "A {b} had tried to overthrow the ruler, but neither side would surrender until a treaty was signed.", "gang", []], ["18-7", "She rewrote it around a clear {b}, replaced a weak verb, and cut an unnecessary adjective.", "thesis", []], ["18-9", "She rewrote it around a clear thesis, replaced a weak verb, and cut an unnecessary {b}.", "adjective", []], ["18-11", "A student thought the opening segment was tedious because it {b} began with dates.", "invariably", []]], "zh2en": [["18-2", "投降", "surrender"], ["18-4", "条约", "treaty"], ["18-6", "手册", "handbook"], ["18-8", "动词", "verb"], ["18-10", "枯燥的", "tedious"], ["18-12", "片段", "segment"]]}, {"no": 19, "en": "The Campus Science Fair", "zh": "校园科技展", "sents": ["At the fair, a student demonstrated a one-**volt** circuit using a **strip** of metal taped to a piece of **leather**.", "The display asked visitors to **triple** a number, then **subtract** two.", "One example began with “three **plus** four.", "” At another booth, students paid one **euro** to see a model of a brain **tumor**.", "Another booth explained how **influenza** spreads."], "words": [["triple", "三倍"], ["plus", "加"], ["subtract", "减去"], ["volt", "伏特"], ["leather", "皮革"], ["euro", "欧元"], ["influenza", "流感"], ["tumor", "肿瘤"], ["strip", "条状物"]], "q": "What happens in this passage?", "a": "At the fair, a student demonstrated a one-volt circuit using a strip of metal taped to a piece of leather.", "cloze": [["19-1", "The display asked visitors to {b} a number, then subtract two.", "triple", []], ["19-3", "The display asked visitors to triple a number, then {b} two.", "subtract", []], ["19-5", "At the fair, a student demonstrated a one-volt circuit using a strip of metal taped to a piece of {b}.", "leather", []], ["19-7", "Another booth explained how {b} spreads.", "influenza", []], ["19-9", "At the fair, a student demonstrated a one-volt circuit using a {b} of metal taped to a piece of leather.", "strip", []], ["19-8", "” At another booth, students paid one euro to see a model of a brain {b}.", "tumor", ["tumour"]]], "zh2en": [["19-2", "加", "plus"], ["19-4", "伏特", "volt"], ["19-6", "欧元", "euro"]]}]);
 
 </script>
 <script>
@@ -1035,7 +1036,7 @@ window.ARTICLES = [
   const artOf = (no) => ARTICLES.find((a) => a.no === no) || ARTICLES[0];
 
   /* ---------------- 本地状态 ---------------- */
-  const fresh = () => ({ v: 1, words: {}, cloze: {}, clozeAns: {}, read: {}, theme: null });
+  const fresh = () => ({ v: 1, words: {}, cloze: {}, clozeAns: {}, read: {}, days: {}, theme: null });
 
   function loadStore() {
     try {
@@ -1208,7 +1209,7 @@ window.ARTICLES = [
     }).join('');
     const readN = Object.keys(S.read).filter((k) => S.read[k]).length;
     $('#articleList').innerHTML =
-      `<div class="nav-head"><h2>12 篇短文</h2><span>${readN} / 12 已读</span></div>
+      `<div class="nav-head"><h2>${ARTICLES.length} 篇短文</h2><span>${readN} / ${ARTICLES.length} 已读</span></div>
        <div class="nav-list">${navHtml}</div>`;
 
     // 右栏
@@ -1248,7 +1249,7 @@ window.ARTICLES = [
       </div>
 
       <div class="tools-row">
-        <button class="btn primary" data-gocloze>做本篇填空 · 12 题</button>
+        <button class="btn primary" data-gocloze>做本篇练习 · ${a.words.length} 题</button>
         <button class="btn" data-gocards>本篇词卡</button>
         <button class="btn ghost" data-readdone>${done ? '✓ 已读本篇' : '标记本篇已读'}</button>
       </div>
@@ -1366,7 +1367,7 @@ window.ARTICLES = [
       <div class="cloze-list">${zhCards}</div>
 
       <div class="cloze-foot">
-        <div class="score-line">本篇得分 <b id="clozeScore">0</b> / 12</div>
+        <div class="score-line">本篇得分 <b id="clozeScore">0</b> / ${a.words.length}</div>
         <div class="bar"><i id="clozeBar" style="width:0%"></i></div>
         <div style="display:flex;gap:8px">
           <button class="btn ghost" data-clear>清空重做</button>
@@ -1502,6 +1503,7 @@ window.ARTICLES = [
     const st = touch(it.word);
     st.n++;
     st.last = Date.now();
+    logPractice(ITEM.get(id).word);
     if (ok) { st.ok++; st.lv = Math.min(3, st.lv + 1); }
     else { st.bad++; st.lv = Math.max(0, st.lv - 1); }
     saveSoon();
@@ -1562,7 +1564,7 @@ window.ARTICLES = [
       </div>
       <div class="cards-bar" style="margin-bottom:16px">
         <div class="seg" id="scopeSeg">
-          <button data-scope="all" class="on">全部 144</button>
+          <button data-scope="all" class="on">全部 ${TOTAL}</button>
           <button data-scope="weak">未掌握</button>
           <button data-scope="art">本篇</button>
           <button data-scope="wrong">错题</button>
@@ -1716,6 +1718,7 @@ window.ARTICLES = [
     const st = touch(w);
     st.n++;
     st.last = Date.now();
+    logPractice(w);
     if (kind === 0) { st.bad++; st.lv = 0; }
     else if (kind === 1) { st.lv = Math.max(1, st.lv); }
     else { st.ok++; st.lv = Math.min(3, st.lv + 1); }
@@ -1728,6 +1731,108 @@ window.ARTICLES = [
   /* =========================================================
      四、复习
      ========================================================= */
+
+  function dayKey(time = Date.now()) {
+    const date = new Date(time);
+    return date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate());
+  }
+
+  function logPractice(word) {
+    const day = dayKey();
+    S.days[day] ??= {};
+    S.days[day][word] = Date.now();
+  }
+
+  let dailyDate = '', dailyPage = 0;
+  function setupDailyReview() {
+    const date = $('#reviewDate');
+    const output = $('#dailyPassage');
+    date.max = dayKey();
+    date.value = dailyDate || dayKey();
+    function renderDaily() {
+      const entries = {...S.days[date.value]};
+      for (const [word, record] of Object.entries(S.words)) {
+        if (record.last && record.n && dayKey(record.last) === date.value) entries[word] ??= record.last;
+      }
+      const words = Object.keys(entries).filter(w => WORD.has(w) && SENT.has(w));
+      words.sort((a,b) => (S.words[b]?.bad || 0) - (S.words[a]?.bad || 0) || entries[b]-entries[a]);
+      const groups = Math.ceil(words.length/8);
+      dailyPage = groups ? dailyPage % groups : 0;
+      $('#anotherPassage').disabled = groups < 2;
+      if (!groups) {
+        output.textContent = '这一天还没有答题或词卡记录。练完后回到这里就能看到短文。';
+        return;
+      }
+      const selected = words.slice(dailyPage*8,dailyPage*8+8);
+      const excerpts = new Map();
+      for (const word of selected) {
+        const lesson = WORD.get(word).no;
+        if (!excerpts.has(lesson)) excerpts.set(lesson, new Set());
+        excerpts.get(lesson).add(SENT.get(word));
+      }
+      output.innerHTML = '<h4>My Reading Journal</h4><p class="p-desc">第 '+(dailyPage+1)+' / '+groups+' 组 · '+selected.length+' 个目标词</p>'
+        + [...excerpts].map(([no,sentences]) => {
+          const article = artOf(no);
+          return '<p lang="en">From <i>'+esc(article.en)+'</i>, I noted this scene: '
+            + article.sents.filter(s => sentences.has(s)).map(s => esc(s).replace(/\*\*(.*?)\*\*/g, (_,word) =>
+              selected.includes(word) ? '<b>'+word+'</b>' : word)).join(' ')+'</p>';
+        }).join('') + '<details><summary>先回忆，再展开看释义</summary><ul>'
+        +selected.map(w => '<li><b>'+esc(w)+'</b> · '+esc(WORD.get(w).zh)+'</li>').join('')+'</ul></details>';
+    }
+    date.onchange = () => { dailyDate = date.value; dailyPage = 0; renderDaily(); };
+    $('#anotherPassage').onclick = () => { dailyPage++; renderDaily(); };
+    renderDaily();
+
+    $('#exportProgress').onclick = () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(S)], {type:'application/json'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'vocab-progress-' + dayKey() + '.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    const input = $('#progressFile');
+    $('#importProgress').onclick = () => input.click();
+    input.onchange = async () => {
+      if (!input.files[0]) return;
+      try {
+        const incoming = JSON.parse(await input.files[0].text());
+        if (incoming?.v !== 1 || !incoming.words || !incoming.cloze || !incoming.read) throw Error();
+        const newer = new Set();
+        for (const [word,record] of Object.entries(incoming.words)) {
+          if (!WORD.has(word) || !record || !['lv','n','ok','bad','last'].every(k => Number.isFinite(record[k]) && record[k]>=0) || record.lv>3) continue;
+          if (!S.words[word] || record.last > S.words[word].last) {
+            S.words[word] = record;
+            newer.add(word);
+          }
+        }
+        for (const [id,state] of Object.entries(incoming.cloze)) {
+          if (!ITEM.has(id) || !['ok','bad'].includes(state)) continue;
+          if (!S.cloze[id] || newer.has(ITEM.get(id).word)) {
+            S.cloze[id] = state;
+            const answer = incoming.clozeAns?.[id]?.v;
+            if (typeof answer === 'string') S.clozeAns[id] = {v:answer};
+            else delete S.clozeAns[id];
+          }
+        }
+        for (const lesson of ARTICLES) if (incoming.read[lesson.no]) S.read[lesson.no] = true;
+        for (const [day, records] of Object.entries(incoming.days || {})) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !records || typeof records !== 'object') continue;
+          for (const [word,time] of Object.entries(records)) {
+            if (!WORD.has(word) || !Number.isFinite(time) || time<0) continue;
+            S.days[day] ??= {};
+            S.days[day][word] = Math.max(time,S.days[day][word] || 0);
+          }
+        }
+        saveNow();
+        updateTop();
+        renderReview();
+        toast('进度已合并');
+      } catch { toast('无法读取此进度文件'); }
+      finally { input.value = ''; }
+    };
+  }
+
   function renderReview() {
     const { lv, mastered } = stats();
     const readN = Object.keys(S.read).filter((k) => S.read[k]).length;
@@ -1742,7 +1847,7 @@ window.ARTICLES = [
       return `<div class="heat-row">
         <span class="heat-name">${pad(a.no)} · ${esc(a.zh)}</span>
         <span class="heat-cells">${cells}</span>
-        <span class="heat-cnt">${m}/12</span>
+        <span class="heat-cnt">${m}/${a.words.length}</span>
       </div>`;
     }).join('');
 
@@ -1767,12 +1872,26 @@ window.ARTICLES = [
         </div>
       </div>
 
+      <div class="panel">
+        <h3>每日复习短文</h3>
+        <p class="p-desc">用当天答过或评过的词重组阅读笔记。每组最多 8 词，答错较多的词优先。</p>
+        <input id="reviewDate" type="date" aria-label="复习日期">
+        <button class="btn sm" id="anotherPassage">下一组</button>
+        <div id="dailyPassage" aria-live="polite"></div>
+      </div>
+      <div class="panel">
+        <h3>手机与电脑的进度</h3>
+        <p class="p-desc">把导出的文件发到另一台设备，再打开网页导入。</p>
+        <button class="btn sm" id="exportProgress">导出进度</button>
+        <button class="btn sm" id="importProgress">导入并合并</button>
+        <input id="progressFile" type="file" accept=".json,application/json" hidden>
+      </div>
       <div class="stats-grid">
         <div class="stat-card a"><p class="k">已掌握</p><p class="v">${lv[3]}<small>词</small></p></div>
         <div class="stat-card"><p class="k">熟悉</p><p class="v">${lv[2]}<small>词</small></p></div>
         <div class="stat-card"><p class="k">初识</p><p class="v">${lv[1]}<small>词</small></p></div>
         <div class="stat-card"><p class="k">未开始</p><p class="v">${lv[0]}<small>词</small></p></div>
-        <div class="stat-card"><p class="k">已读篇目</p><p class="v">${readN}<small>/ 12</small></p></div>
+        <div class="stat-card"><p class="k">已读篇目</p><p class="v">${readN}<small>/ ${ARTICLES.length}</small></p></div>
       </div>
 
       <div class="panel">
@@ -1799,6 +1918,7 @@ window.ARTICLES = [
       </div>
     `;
 
+    setupDailyReview();
     const v = $('#reviewView');
     v.onclick = (e) => {
       const cell = e.target.closest('[data-vocab]');
@@ -1897,7 +2017,7 @@ window.ARTICLES = [
         </div>
         ${list}
       </div>
-      <p class="foot-note">词表来自 Day 47、48、49、51、52 与 Day 55、56、57、59、60，共 144 个词条。</p>
+      <p class="foot-note">词表包含 Day 39、40、47、48、49、51、52、55、56、57、59、60，共 225 个词条。</p>
     `;
 
     let t = null;
