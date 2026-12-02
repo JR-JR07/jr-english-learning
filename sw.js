@@ -1,5 +1,5 @@
 /* 在阅读中背单词 · 离线缓存 */
-const CACHE = 'vocab225-daily-v1';
+const CACHE = 'vocab225-recognition-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

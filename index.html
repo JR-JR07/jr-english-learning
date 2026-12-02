@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<meta name="description" content="把《在阅读中背单词 · 225 词语境练习册》变成可互动的网页：逐篇精读、语境释义、换语境填空、中译英、词卡与错题复习。">
+<meta name="description" content="把《在阅读中背单词 · 225 词语境练习册》变成可互动的网页：逐篇精读、语境释义、词义辨认、词卡与复习。">
 <script>
 /* 尽早确定主题，避免首屏从浅色闪到深色 */
 try {
@@ -528,7 +528,7 @@ h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.015em;font-weight:65
 
   <nav class="tabs" role="tablist">
     <button class="tab active" data-view="read" role="tab">精读</button>
-    <button class="tab" data-view="cloze" role="tab">填空</button>
+    <button class="tab" data-view="cloze" role="tab">辨认</button>
     <button class="tab" data-view="cards" role="tab">词卡</button>
     <button class="tab" data-view="review" role="tab">复习</button>
     <button class="tab" data-view="glossary" role="tab">词表</button>
@@ -556,9 +556,9 @@ h1{font-size:19px;line-height:1.25;margin:0;letter-spacing:.015em;font-weight:65
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>
     <span>精读</span>
   </button>
-  <button class="tabm" data-view="cloze" aria-label="填空">
+  <button class="tabm" data-view="cloze" aria-label="词义辨认">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a2 2 0 0 1 2.8 0l1.7 1.7a2 2 0 0 1 0 2.8L9 19.5l-4.6 1.1 1.1-4.6L15.2 4.3Z"/><path d="m13.5 6 4.5 4.5"/></svg>
-    <span>填空</span>
+    <span>辨认</span>
   </button>
   <button class="tabm" data-view="cards" aria-label="词卡">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="12" rx="2.5"/><path d="M7 3h12.5A1.5 1.5 0 0 1 21 4.5V16"/></svg>
@@ -1249,7 +1249,7 @@ window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏
       </div>
 
       <div class="tools-row">
-        <button class="btn primary" data-gocloze>做本篇练习 · ${a.words.length} 题</button>
+        <button class="btn primary" data-gocloze>辨认本篇词义 · ${a.words.length} 题</button>
         <button class="btn" data-gocards>本篇词卡</button>
         <button class="btn ghost" data-readdone>${done ? '✓ 已读本篇' : '标记本篇已读'}</button>
       </div>
@@ -1307,252 +1307,80 @@ window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏
   /* =========================================================
      二、填空（换语境填空 + 中译英）
      ========================================================= */
+
   function renderCloze() {
-    const a = ARTICLES[app.clozeArt];
-    const chips = ARTICLES.map((x) => {
-      const done = x.cloze.concat(x.zh2en).filter(([id]) => S.cloze[id] === 'ok').length;
-      return `<button class="chip${x.no === a.no ? ' active' : ''}${done ? ' done' : ''}" data-cart="${x.no - 1}">
-        ${pad(x.no)} ${esc(x.zh)}<i class="mini"></i>
-      </button>`;
-    }).join('');
-
-    const clozeCards = a.cloze.map(([id, s, ans], i) => {
-      const [before, after] = s.split('{b}');
-      const bw = Math.max(112, Math.min(196, ans.length * 10 + 34));
-      return `<div class="q" data-id="${id}">
-        <span class="q-no">${pad(i + 1)}</span>
-        <div class="q-body">
-          <p class="q-sent">${esc(before)}<input class="blank" data-q="${id}" style="width:${bw}px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="……">${esc(after)}</p>
-          <div class="q-tools">
-            <button class="btn sm ghost" data-tipq="${id}">提示</button>
-            <button class="btn sm ghost" data-ansq="${id}">看答案</button>
-          </div>
-          <div class="q-fb"></div>
-        </div>
-      </div>`;
-    }).join('');
-
-    const zhCards = a.zh2en.map(([id, zh, ans], i) => {
-      const bw = Math.max(112, Math.min(196, ans.length * 10 + 34));
-      return `<div class="q" data-id="${id}">
-        <span class="q-no">${pad(i + 7)}</span>
-        <div class="q-body">
-          <p class="q-wrap"><span style="display:inline-block;min-width:5.4em;color:var(--ink-2)">${esc(zh)}</span><input class="blank" data-q="${id}" style="width:${bw}px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英文……"></p>
-          <div class="q-tools">
-            <button class="btn sm ghost" data-tipq="${id}">提示</button>
-            <button class="btn sm ghost" data-ansq="${id}">看答案</button>
-          </div>
-          <div class="q-fb"></div>
-        </div>
-      </div>`;
-    }).join('');
-
-    $('#clozeView').innerHTML = `
-      <div class="view-head">
-        <div>
-          <h2 class="view-title">${esc(a.en)}<span style="font-size:14px;color:var(--ink-3);font-weight:400;margin-left:10px">${esc(a.zh)}</span></h2>
-          <p class="view-desc">换语境填一填（6 题）＋ 再想六个词（6 题）· 先跳过卡住的题，做完再核对</p>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn sm" data-cprev ${a.no === 1 ? 'disabled' : ''}>上一组</button>
-          <button class="btn sm" data-cnext ${a.no === ARTICLES.length ? 'disabled' : ''}>下一组</button>
-        </div>
-      </div>
-      <div class="chip-row">${chips}</div>
-
-      <div class="block-title" style="margin-top:6px">换个语境填一填</div>
-      <div class="cloze-list">${clozeCards}</div>
-
-      <div class="block-title" style="margin-top:34px">再想六个词 · 中译英</div>
-      <div class="cloze-list">${zhCards}</div>
-
-      <div class="cloze-foot">
-        <div class="score-line">本篇得分 <b id="clozeScore">0</b> / ${a.words.length}</div>
-        <div class="bar"><i id="clozeBar" style="width:0%"></i></div>
-        <div style="display:flex;gap:8px">
-          <button class="btn ghost" data-clear>清空重做</button>
-          <button class="btn primary" data-checkall>检查全部</button>
-        </div>
-      </div>
-    `;
-
-    // 恢复已有输入与状态
-    $$('#clozeView input.blank').forEach((inp) => {
-      const id = inp.dataset.q;
-      const saved = S.clozeAns[id];
-      if (saved && saved.v) inp.value = saved.v;
-      const st = S.cloze[id];
-      if (st === 'ok') markQ(id, 'right', null);
-      else if (st === 'bad') markQ(id, 'wrong', ITEM.get(id).ans);
-    });
-    syncScore();
-
+    const article = ARTICLES[app.clozeArt];
+    const questions = [...ITEM.values()].filter(item => item.no === article.no);
     const body = $('#clozeView');
-
-    body.oninput = (e) => {
-      const inp = e.target.closest('input.blank');
-      if (!inp) return;
-      const id = inp.dataset.q;
-      S.clozeAns[id] = { v: inp.value };
-      saveSoon();
-      if (isRight(id, inp.value)) {
-        applyCloze(id, true);
-        markQ(id, 'right', null);
-        syncScore();
-      } else {
-        const q = inp.closest('.q');
-        if (q) q.classList.remove('right');
-        if (S.cloze[id] === 'ok') { /* 保持已答对记录，视觉上不撤销 */ }
-      }
+    let index = Math.max(0, questions.findIndex(item => item.id === app.recognitionTarget));
+    app.recognitionTarget = null;
+    body.innerHTML = '<div class="view-head"><div><h2 class="view-title">词义辨认</h2><p class="view-desc">读懂原句，选出加粗词在这里的意思。</p></div></div>'
+      + '<div class="panel"><label>选择篇目 <select id="recognitionLesson">'
+      + ARTICLES.map((a,i) => '<option value="'+i+'" '+(i===app.clozeArt?'selected':'')+'>'+esc(a.zh)+'</option>').join('')
+      + '</select></label><div id="recognitionQuestion"></div></div>';
+    $('#recognitionLesson').onchange = event => {
+      app.clozeArt = Number(event.target.value);
+      history.replaceState(null, '', '#cloze/' + (app.clozeArt + 1));
+      renderCloze();
+      $('#recognitionLesson').focus();
     };
-
-    body.onkeydown = (e) => {
-      if (e.key !== 'Enter') return;
-      const inp = e.target.closest('input.blank');
-      if (!inp) return;
-      e.preventDefault();
-      const inputs = $$('#clozeView input.blank');
-      const idx = inputs.indexOf(inp);
-      if (idx > -1 && idx < inputs.length - 1) inputs[idx + 1].focus();
-      else checkAll();
-    };
-
-    body.onclick = (e) => {
-      const chip = e.target.closest('[data-cart]');
-      if (chip) {
-        app.clozeArt = parseInt(chip.dataset.cart, 10);
-        history.replaceState(null, '', '#cloze/' + (app.clozeArt + 1));
-        renderCloze();
-        window.scrollTo(0, 0);
+    const stage = $('#recognitionQuestion');
+    function draw() {
+      const item = questions[index];
+      if (!item) {
+        stage.innerHTML = '<p role="status">本篇辨认已结束。可以到复习页查看易错词。</p><button class="btn primary" id="reviewRecognition">去复习</button>';
+        $('#reviewRecognition').onclick = () => { history.replaceState(null,'','#review'); setView('review'); };
         return;
       }
-      if (e.target.closest('[data-cprev]')) {
-        if (app.clozeArt > 0) { app.clozeArt--; history.replaceState(null, '', '#cloze/' + (app.clozeArt + 1)); renderCloze(); window.scrollTo(0, 0); }
-        return;
-      }
-      if (e.target.closest('[data-cnext]')) {
-        if (app.clozeArt < ARTICLES.length - 1) { app.clozeArt++; history.replaceState(null, '', '#cloze/' + (app.clozeArt + 1)); renderCloze(); window.scrollTo(0, 0); }
-        return;
-      }
-      const tipBtn = e.target.closest('[data-tipq]');
-      if (tipBtn) {
-        const id = tipBtn.dataset.tipq;
-        const it = ITEM.get(id);
-        const info = WORD.get(it.word);
-        const fb = $(`.q[data-id="${id}"] .q-fb`);
-        if (fb) {
-          fb.className = 'q-fb show hint';
-          const zh = info ? info.zh : '';
-          fb.innerHTML = `提示：${esc(zh)} · 首字母 <b>${esc(it.ans[0])}</b> · ${it.ans.length} 个字母`;
-        }
-        return;
-      }
-      const ansBtn = e.target.closest('[data-ansq]');
-      if (ansBtn) {
-        const id = ansBtn.dataset.ansq;
-        const it = ITEM.get(id);
-        const inp = $(`input[data-q="${id}"]`);
-        if (inp) inp.value = it.ans;
-        S.clozeAns[id] = { v: it.ans };
-        applyCloze(id, false);
-        markQ(id, 'wrong', it.ans);
-        saveSoon();
-        syncScore();
-        return;
-      }
-      if (e.target.closest('[data-checkall]')) { checkAll(); return; }
-      if (e.target.closest('[data-clear]')) {
-        const a2 = ARTICLES[app.clozeArt];
-        a2.cloze.concat(a2.zh2en).forEach(([id]) => {
-          delete S.clozeAns[id];
-          delete S.cloze[id];
-          const inp = $(`input[data-q="${id}"]`);
-          if (inp) inp.value = '';
-          markQ(id, 'idle', null);
+      const word = item.word;
+      const meaning = WORD.get(word).zh;
+      const options = [...new Set(article.words.map(([,zh])=>zh))].filter(zh=>zh!==meaning);
+      const pick = pool => pool.splice(Math.floor(Math.random() * pool.length),1)[0];
+      const choices = [meaning,pick(options),pick(options),pick(options)];
+      const shuffled = Array.from({length:choices.length},()=>pick(choices));
+      stage.innerHTML = '<p class="p-desc">'+(index+1)+' / '+questions.length+'</p><p lang="en" style="font:1.3rem/1.65 var(--font-serif)">'+emSent(SENT.get(word),word).replace("<em>","<strong>").replace("</em>","</strong>")+'</p>'
+        + '<div style="display:grid;gap:8px;max-width:480px">'+shuffled.map((zh,i)=>'<button class="btn" data-option="'+i+'">'+esc(zh)+'</button>').join('')+'</div>'
+        + '<p id="recognitionFeedback" role="status"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="recognitionSkip">想不起来</button><button class="btn primary" id="recognitionNext" hidden>下一题</button></div>';
+      const buttons = $$('[data-option]',stage);
+      function answer(choice) {
+        const correct = choice === meaning;
+        applyCloze(item.id,correct);
+        buttons.forEach((button,i)=>{
+          button.disabled = true;
+          if (shuffled[i] === meaning) button.classList.add('primary');
         });
-        saveSoon();
-        syncScore();
-        toast('已清空本篇作答');
-        return;
+        $('#recognitionFeedback').textContent = (correct?'答对了。':'已记入复习。')+' '+word+' 在这里的意思是「'+meaning+'」。';
+        $('#recognitionSkip').hidden = true;
+        $('#recognitionNext').hidden = false;
+        $('#recognitionNext').focus();
       }
-    };
+      buttons.forEach((button,i)=>button.onclick=()=>answer(shuffled[i]));
+      $('#recognitionSkip').onclick = () => answer(null);
+      $('#recognitionNext').onclick = () => {
+        index++;
+        draw();
+        ($('[data-option]',stage) || $('#reviewRecognition')).focus();
+      };
+    }
+    draw();
   }
 
-  function markQ(id, state, ans) {
-    const q = document.querySelector(`.q[data-id="${id}"]`);
-    if (!q) return;
-    q.classList.toggle('right', state === 'right');
-    q.classList.toggle('wrong', state === 'wrong');
-    const fb = q.querySelector('.q-fb');
-    if (!fb) return;
-    if (state === 'wrong') {
-      fb.className = 'q-fb show';
-      fb.innerHTML = `正确答案：<b>${esc(ans)}</b>`;
-    } else {
-      fb.className = 'q-fb';
-      fb.innerHTML = '';
-    }
-  }
 
   function applyCloze(id, ok) {
     const prev = S.cloze[id];
     const next = ok ? 'ok' : 'bad';
-    if (prev === next) return;
+    logPractice(ITEM.get(id).word);
+    if (prev === next && dayKey(touch(ITEM.get(id).word).last) === dayKey()) { saveSoon(); return; }
     S.cloze[id] = next;
     const it = ITEM.get(id);
     const st = touch(it.word);
     st.n++;
     st.last = Date.now();
-    logPractice(ITEM.get(id).word);
     if (ok) { st.ok++; st.lv = Math.min(3, st.lv + 1); }
     else { st.bad++; st.lv = Math.max(0, st.lv - 1); }
     saveSoon();
     updateTop();
   }
-
-  function checkAll() {
-    const a = ARTICLES[app.clozeArt];
-    const all = a.cloze.concat(a.zh2en);
-    let ok = 0;
-    all.forEach(([id]) => {
-      const inp = document.querySelector(`input[data-q="${id}"]`);
-      const val = inp ? inp.value : (S.clozeAns[id] ? S.clozeAns[id].v : '');
-      const right = isRight(id, val);
-      if (right) ok++;
-      applyCloze(id, right);
-      if (right) markQ(id, 'right', null);
-      else markQ(id, 'wrong', ITEM.get(id).ans);
-    });
-    syncScore();
-    // 更新 chip 状态
-    const chip = document.querySelector(`[data-cart="${app.clozeArt}"]`);
-    if (chip) {
-      const done = all.filter(([id]) => S.cloze[id] === 'ok').length;
-      chip.classList.toggle('done', done > 0);
-    }
-    if (ok === all.length) toast('全对，这一组可以过关了');
-    else toast(`对了 ${ok} / ${all.length}，错题已记入复习`);
-  }
-
-  function syncScore() {
-    const a = ARTICLES[app.clozeArt];
-    const all = a.cloze.concat(a.zh2en);
-    let ok = 0, filled = 0;
-    all.forEach(([id]) => {
-      if (S.cloze[id] === 'ok') ok++;
-      const inp = document.querySelector(`input[data-q="${id}"]`);
-      if (inp && inp.value.trim()) filled++;
-    });
-    const sc = $('#clozeScore');
-    if (sc) sc.textContent = String(ok);
-    const bar = $('#clozeBar');
-    if (bar) bar.style.width = (filled / all.length * 100) + '%';
-  }
-
-  /* =========================================================
-     三、词卡
-     ========================================================= */
-  const card = { queue: [], i: 0, flipped: false, dir: 'en2zh', scope: 'all' };
 
   function renderCardsView() {
     $('#cardsView').innerHTML = `
@@ -1643,7 +1471,7 @@ window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏
     const cnt = $('#cardCount');
 
     if (!total) {
-      stage.innerHTML = `<div class="empty" style="width:100%"><div class="big">这个范围里没有词</div>换个范围试试，或者先去填空页做几题。</div>`;
+      stage.innerHTML = `<div class="empty" style="width:100%"><div class="big">这个范围里没有词</div>换个范围试试，或者先去辨认页做几题。</div>`;
       if (bar) bar.style.width = '0%';
       if (cnt) cnt.textContent = '0 / 0';
       return;
@@ -1836,7 +1664,7 @@ window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏
   function renderReview() {
     const { lv, mastered } = stats();
     const readN = Object.keys(S.read).filter((k) => S.read[k]).length;
-    const wrongIds = Object.keys(S.cloze).filter((id) => S.cloze[id] === 'bad');
+    const wrongIds = Object.keys(S.cloze).filter((id) => ITEM.has(id) && S.cloze[id] === 'bad');
 
     const heat = ARTICLES.map((a) => {
       const cells = a.words.map(([w, zh]) => {
@@ -1853,16 +1681,13 @@ window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏
 
     const wrongHtml = wrongIds.length ? wrongIds.slice(0, 12).map((id) => {
       const it = ITEM.get(id);
-      const text = it.type === 'zh' ? `中译英：${esc(it.zh)}` : esc(it.s.replace('{b}', '____'));
-      const prev = $(`input[data-q="${id}"]`);
-      const mine = prev && prev.value ? prev.value : (S.clozeAns[id] && S.clozeAns[id].v) || '';
+      const text = emSent(SENT.get(it.word),it.word);
       return `<div class="gloss-row" style="grid-template-columns:1fr auto;cursor:default">
-        <div><div style="font-size:13px;color:var(--ink-3);margin-bottom:3px">第 ${pad(it.no)} 篇 · ${it.type === 'zh' ? '中译英' : '换语境填空'}</div>
-        <div style="font-family:var(--font-serif)">${text}</div>
-        ${mine ? `<div style="font-size:12px;color:var(--bad);margin-top:3px">你的答案：${esc(mine)}</div>` : ''}</div>
-        <button class="btn sm" data-fix="${it.no - 1}">去重做</button>
+        <div><div style="font-size:13px;color:var(--ink-3)">第 ${pad(it.no)} 篇 · 词义辨认</div>
+        <div lang="en" style="font-family:var(--font-serif)">${text}</div></div>
+        <button class="btn sm" data-fix="${it.no - 1}" data-target="${esc(id)}">重新辨认</button>
       </div>`;
-    }).join('') : `<div class="empty" style="padding:34px 10px">还没有错题。去填空页做一组试试。</div>`;
+    }).join('') : `<div class="empty" style="padding:34px 10px">还没有错题。去辨认页做一组试试。</div>`;
 
     $('#reviewView').innerHTML = `
       <div class="view-head">
@@ -1946,6 +1771,7 @@ window.ARTICLES.push(...[{"no": 13, "en": "The School Play", "zh": "学校排戏
       const fix = e.target.closest('[data-fix]');
       if (fix) {
         app.clozeArt = parseInt(fix.dataset.fix, 10);
+        app.recognitionTarget = fix.dataset.target;
         history.replaceState(null, '', '#cloze/' + (app.clozeArt + 1));
         setView('cloze');
         return;
