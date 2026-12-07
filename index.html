@@ -3424,8 +3424,9 @@ window.ARTICLES.push(...[
         return;
       }
       const word = item.word;
-      const meaning = WORD.get(word).zh;
-      const options = [...new Set(article.words.map(([,zh])=>zh))].filter(zh=>zh!==meaning);
+      const quizMeaning = zh => zh.replace(/（也写作 [^）]+）$/, "");
+      const meaning = quizMeaning(WORD.get(word).zh);
+      const options = [...new Set(article.words.map(([,zh])=>quizMeaning(zh)))].filter(zh=>zh!==meaning);
       const pick = pool => pool.splice(Math.floor(Math.random() * pool.length),1)[0];
       const choices = [meaning,pick(options),pick(options),pick(options)];
       const shuffled = Array.from({length:choices.length},()=>pick(choices));
@@ -3770,7 +3771,7 @@ window.ARTICLES.push(...[
       </div>`;
     }).join('');
 
-    const wrongHtml = wrongIds.length ? wrongIds.slice(0, 12).map((id) => {
+    const wrongHtml = wrongIds.length ? wrongIds.map((id) => {
       const it = ITEM.get(id);
       const text = emSent(SENT.get(it.word),it.word);
       return `<div class="gloss-row" style="grid-template-columns:1fr auto;cursor:default">
